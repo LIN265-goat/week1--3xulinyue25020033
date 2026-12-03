@@ -1,0 +1,19 @@
+# 操作系统生成文件
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+desktop.ini
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 编译中间产物（保留最终可执行文件 hello）
+*.o
+*.a
+*.so
+
+# 编辑器目录：只忽略临时文件，保留 launch.json
+.vscode/*
+!.vscode/launch.json
