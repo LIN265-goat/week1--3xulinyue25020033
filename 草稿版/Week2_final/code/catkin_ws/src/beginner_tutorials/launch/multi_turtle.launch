@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+  附加题（选做）：一个 launch 文件起两个 turtlesim 实例，各自关进不同命名空间。
+
+  用法：
+      roslaunch beginner_tutorials multi_turtle.launch
+
+  命名空间的作用：
+      <group ns="sim1"> 里的 turtlesim_node 订阅的 turtle1/cmd_vel（相对名）
+      会被自动解析成 /sim1/turtle1/cmd_vel，
+      同理另一只是 /sim2/turtle1/cmd_vel —— 两套话题完全独立，互不干扰。
+
+  启动后两个窗口会重叠，把其中一个拖开即可。
+-->
+<launch>
+
+  <group ns="sim1">
+    <node pkg="turtlesim" type="turtlesim_node" name="turtlesim" output="screen">
+      <!-- 给两只乌龟设不同背景色，截图时一眼能区分 -->
+      <param name="background_r" value="255"/>
+      <param name="background_g" value="240"/>
+      <param name="background_b" value="240"/>
+    </node>
+  </group>
+
+  <group ns="sim2">
+    <node pkg="turtlesim" type="turtlesim_node" name="turtlesim" output="screen">
+      <param name="background_r" value="240"/>
+      <param name="background_g" value="240"/>
+      <param name="background_b" value="255"/>
+    </node>
+  </group>
+
+</launch>

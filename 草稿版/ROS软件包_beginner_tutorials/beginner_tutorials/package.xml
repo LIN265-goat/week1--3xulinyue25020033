@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>beginner_tutorials</name>
+  <version>0.1.0</version>
+  <description>
+    Week2 ROS 入门练习包：HelloWorld 节点、talker/listener 话题通信、
+    turtlesim 画圆、双乌龟 launch（附加题）。
+    纯 Python 实现，不需要编译 C++。
+  </description>
+
+  <!-- email 必须与 git config user.email 一致；当前为临时合法值 student@example.com，提交前请替换为真实邮箱 -->
+  <maintainer email="student@example.com">徐麟越</maintainer>
+
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+
+  <!-- 运行时才用到的包，不影响 catkin_make -->
+  <exec_depend>turtlesim</exec_depend>
+  <exec_depend>rqt_graph</exec_depend>
+  <exec_depend>rqt_plot</exec_depend>
+</package>

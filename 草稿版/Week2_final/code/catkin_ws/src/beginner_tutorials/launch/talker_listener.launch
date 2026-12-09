@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+  任务4.4 配套：一条命令同时起 talker 和 listener。
+
+  用法：
+      roslaunch beginner_tutorials talker_listener.launch
+
+  等价于在两个终端分别执行 rosrun（roslaunch 的好处是一次拉起多个节点，
+  并统一管理它们的生命周期：Ctrl+C 时全部一起退出）。
+
+  注意：roslaunch 直接 exec 脚本，脚本必须有执行权限（chmod +x scripts/*.py）。
+-->
+<launch>
+
+  <node pkg="beginner_tutorials" type="talker.py" name="talker" output="screen"/>
+
+  <node pkg="beginner_tutorials" type="listener.py" name="listener" output="screen"/>
+
+  <!--
+    话题重映射（remap）示例：把节点内部的 'chatter' 改接到 /my_chatter 上。
+    打开下面这段，talker 和 listener 都用 /my_chatter 通信，原有的 /chatter 就没人用了。
+    这就是"不改代码、只改连接关系"的重映射用途。
+
+    <node pkg="beginner_tutorials" type="talker.py" name="talker" output="screen">
+      <remap from="chatter" to="my_chatter"/>
+    </node>
+    <node pkg="beginner_tutorials" type="listener.py" name="listener" output="screen">
+      <remap from="chatter" to="my_chatter"/>
+    </node>
+  -->
+
+</launch>
